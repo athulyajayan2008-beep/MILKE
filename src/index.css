@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  /* Backgrounds: Beige & Olive Green only */
+  --color-beige: #F3EFE6;
+  --color-beige-deep: #E9E2D4;
+  --color-olive-bg: #556046;
+  --color-olive-bg-deep: #47513A;
+
+  /* Normal classic UI inks & neutrals */
+  --color-ink: #1C1B1A;
+  --color-ink-hover: #33312E;
+  --color-muted: #6B6762;
+  --color-line: #D6D0C6;
+  --color-pure: #FFFFFF;
+
+  /* Elegant Editorial Fonts */
+  --font-serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-beige);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #1C1B1A;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-balance {
+  text-wrap: balance;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in-up,
+  .animate-drawer-in,
+  .animate-fade-in {
+    animation: none;
+  }
+}

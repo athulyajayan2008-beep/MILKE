@@ -1,0 +1,6 @@
+{
+  "name": "MILKE",
+  "description": "MILKE — Beauty, in its purest form. A modern luxury minimalist skincare and beauty storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
